@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 25, 2026 at 09:06 PM
+-- Generation Time: Dec 26, 2026 at 07:56 AM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -113,20 +113,9 @@ CREATE TABLE `playlists` (
 
 INSERT INTO `playlists` (`id`, `name`, `date_created`, `user_id`, `is_archived`) VALUES
 (6, 'Senti OPM Hits', '2026-11-18 06:27:09', 2, 0),
-(7, '90s Pinoy Rock Classics', '2026-11-18 06:27:09', 2, 0),
 (8, 'P-Pop Power & Hype', '2026-11-18 06:27:09', 3, 0),
 (9, 'Acoustic Chill Sa Tag-ulan', '2026-11-18 06:27:09', 4, 0),
 (10, 'Harana Vibes', '2026-11-18 06:27:09', 5, 0),
-(11, 'Inuman Sessions', '2026-11-18 06:30:01', 2, 0),
-(12, 'Roadtrip OPM', '2026-11-18 06:30:01', 3, 0),
-(13, 'P-Pop Dance Party', '2026-11-18 06:30:01', 4, 0),
-(14, 'Late Night Hugot', '2026-11-18 06:30:01', 5, 0),
-(15, 'Bandang Pinoy Classics', '2026-11-18 06:30:01', 2, 0),
-(16, 'Chill Acoustic Sundays', '2026-11-18 06:30:01', 3, 0),
-(17, 'Coffee Shop Vibes', '2026-11-18 06:30:01', 4, 0),
-(18, 'Birit & Pop Anthems', '2026-11-18 06:30:01', 5, 0),
-(19, 'Indie Favorites', '2026-11-18 06:30:01', 2, 0),
-(20, 'Soundtrip Sa Biyahe', '2026-11-18 06:30:01', 3, 0),
 (21, 'MyPlaylist', '2026-11-21 22:26:54', 8, 0),
 (25, 'user2playlist', '2026-11-23 22:31:23', 11, 0);
 
@@ -148,16 +137,18 @@ CREATE TABLE `playlist_songs` (
 
 INSERT INTO `playlist_songs` (`playlist_id`, `song_id`, `is_archived`) VALUES
 (6, 1, 0),
+(6, 3, 0),
+(6, 4, 0),
 (6, 5, 0),
 (6, 9, 0),
 (6, 11, 0),
 (6, 12, 0),
-(7, 3, 0),
-(7, 4, 0),
-(7, 13, 0),
-(7, 14, 0),
+(6, 13, 0),
+(6, 14, 0),
+(6, 20, 0),
 (8, 7, 0),
 (8, 8, 0),
+(8, 17, 0),
 (8, 18, 0),
 (9, 2, 0),
 (9, 10, 0),
@@ -165,8 +156,6 @@ INSERT INTO `playlist_songs` (`playlist_id`, `song_id`, `is_archived`) VALUES
 (9, 19, 0),
 (10, 9, 0),
 (10, 15, 0),
-(11, 20, 0),
-(12, 17, 0),
 (21, 1, 0),
 (21, 2, 0),
 (25, 1, 0);
@@ -267,6 +256,7 @@ ALTER TABLE `artists`
 --
 ALTER TABLE `playlists`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_playlist_per_user` (`user_id`),
   ADD KEY `fk_playlists_user` (`user_id`);
 
 --
