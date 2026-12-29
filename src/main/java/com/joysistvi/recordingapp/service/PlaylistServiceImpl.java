@@ -38,7 +38,20 @@ public class PlaylistServiceImpl implements PlaylistService {
         if (!isValidName(name) || !isValidUserId(userId)) {
             return false;
         }
-        return playlistRepository.save(new Playlist(name.trim(), userId));
+
+        List<Playlist> existingPlaylists =
+                playlistRepository.findByUserId(userId);
+
+        if (!existingPlaylists.isEmpty()) {
+            System.out.println(
+                    "Validation Error: This user already has a playlist."
+            );
+            return false;
+        }
+
+        return playlistRepository.save(
+                new Playlist(name.trim(), userId)
+        );
     }
 
     @Override
